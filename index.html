@@ -4,7 +4,64 @@
 <title>কুরআনের ২৫ নবী ও রাসূল</title>
 <meta name="claude:search" content="আদম (আ.) থেকে মুহাম্মদ (সা.) পর্যন্ত কুরআনে উল্লিখিত ২৫ জন নবী-রাসূলের বাংলা ইন্টারেক্টিভ ধারাক্রম। খোঁজা ও ফিল্টার করা যায়, প্রত্যেকের বিবরণ খোলা যায়।">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@700&family=Amiri&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"></head><body><main>
+<style>
+:root{color-scheme:light;--bg:#f3f7fb;--bg2:#dfeaf6;--card:#ffffff;--ink:#132044;--soft:#4a5a7d;--line:#c5d3e8;--r:#9a6200;--n:#047461;--dot:#1320441c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1026;--bg2:#17204a;--card:#141d3f;--ink:#f1f4ff;--soft:#aab6da;--line:#2e3b6e;--r:#ffcb66;--n:#52e3c2;--dot:#ffffff1f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1026;--bg2:#17204a;--card:#141d3f;--ink:#f1f4ff;--soft:#aab6da;--line:#2e3b6e;--r:#ffcb66;--n:#52e3c2;--dot:#ffffff1f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Hind Siliguri",sans-serif}
+main{padding:32px 16px}main>:not(#tree):not(dialog){max-width:828px;margin-left:auto;margin-right:auto}
+h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.4;margin:0}h1{font-size:clamp(1.7rem,6vw,2.7rem)}h2{margin:40px 0 12px}
+p{margin:6px 0}.soft{color:var(--soft)}
+input,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+input{width:100%;margin:16px 0 10px}button{cursor:pointer}button:focus-visible{outline:3px solid var(--n)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}
+.p{text-align:center;padding:16px 6px}.p b{display:block}.p small{color:var(--soft);display:block}
+.av{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c,var(--line));color:var(--c,var(--soft))}
+.av svg{width:32px;height:32px;fill:currentColor}
+.ras{--c:var(--r)}.nab{--c:var(--n)}
+.ras .av,.nab .av{box-shadow:0 0 8px 2px var(--c),0 0 26px 4px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 12px color-mix(in srgb,var(--c) 45%,transparent);animation:g 3s ease-in-out infinite}
+@keyframes g{50%{filter:brightness(1.3)}}@media(prefers-reduced-motion:reduce){.av{animation:none!important}}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(92vw,460px);padding:24px;text-align:center}
+dialog::backdrop{background:#000a}.ar{font:2rem Amiri,serif}
+#tree{width:calc(100% + 32px);margin:12px -16px;height:100vh;height:100dvh;overflow:auto;border-block:1px solid var(--line)}
+#tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:22px 0 0;position:relative}
+#tree>ul{width:max-content;min-width:100%;padding:12px 0}#tree ul[hidden]{display:none}
+#tree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:22px 6px 0}
+#tree>ul>li{padding-top:0}#tree>ul>li::before,#tree>ul>li::after{display:none}
+#tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--soft)}
+#tree li::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid var(--soft)}
+#tree li:first-child::before{left:50%}#tree li:last-child::before{right:50%}#tree li:only-child::before{display:none}
+#tree li::after{content:"";position:absolute;top:0;left:50%;height:21px;border-left:2px solid var(--soft)}
+#tree li.gap::after{border-left-style:dashed}
+#tree li>.node::before{content:"";position:absolute;top:-8px;left:calc(50% - 6px);border:6px solid transparent;border-bottom:0;border-top:8px solid var(--soft)}
+#tree>ul>li>.node::before{display:none}
+#tree .node{position:relative;width:128px;text-align:center;padding:10px 6px;border:2px solid var(--c,var(--line));border-radius:6px;background:color-mix(in srgb,var(--c,var(--soft)) 14%,var(--card))}
+#tree .node>span{display:block}
+#tree .av{width:40px;height:40px;margin:0 auto 8px}#tree .av svg{width:23px;height:23px}
+.info{font-size:.85rem;padding:0 10px;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% 0,var(--bg2),var(--bg) 70%) fixed,var(--bg)}
+h1{color:var(--r);text-align:center}h1+p,h1+p+p{text-align:center}
+button,input{box-shadow:0 2px 8px #0b163014}button:hover:not(:disabled){border-color:var(--r)}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:var(--bg)}
+#tree{background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/22px 22px,var(--bg);border-color:var(--line)}
+#tree .node{border-radius:14px;box-shadow:0 6px 18px #0b163026}
+.p{border-radius:16px}dialog{box-shadow:0 20px 60px #0008}
+#theme{display:block;margin-bottom:12px;margin-right:0!important;margin-left:auto!important}
+#kinds{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+#kinds button{border:2px solid var(--c,var(--soft));border-radius:99px;padding:8px 24px;font-weight:600;color:var(--c,var(--soft));background:color-mix(in srgb,var(--c,var(--soft)) 12%,var(--card))}
+#kinds .nab,#kinds .ras{box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+#kinds button[aria-expanded=true]{background:var(--c,var(--soft));color:var(--bg)}
+#def{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px;text-align:center}
+#def[hidden]{display:none}#ayat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--r);border-radius:18px;padding:8px 20px 14px;margin-top:20px;text-align:center}#ayat .ar{font-size:1.7rem;line-height:2.2;margin-top:10px}
+#def .ar{font-size:1.7rem;line-height:2.2;margin-top:14px}
+#q{display:block}
+#tree>ul.flip{transform:scaleY(-1)}
+.flip .node,.flip .info{transform:scaleY(-1)}
+#tree ul.flip li>.node::before{top:auto;bottom:-8px;border-top:0;border-bottom:8px solid var(--soft)}
+</style></head><body><main>
 <button id="theme"></button>
 <h1>আদম (আ.) থেকে মুহাম্মদ (সা.)</h1>
 <p>কুরআনে নাম উল্লেখিত ২৫ জন নবী ও রাসূল</p>
@@ -19,7 +76,7 @@
 <h2>বংশধারা</h2>
 <p class="soft">আইকনে চাপ দিলে সন্তান দেখা যাবে, আবার চাপ দিলে বন্ধ হবে। ভাঙা রেখা মানে মাঝে কয়েক প্রজন্ম আছে। নবীদের বিবরণ পড়তে “বিবরণ” চাপুন।</p>
 <p class="soft">এই বংশতালিকার বেশিরভাগ অংশ কুরআনে নেই; ঐতিহাসিক ও সীরাত বর্ণনা থেকে নেওয়া, তাই অনেক জায়গায় মতভেদ আছে।</p>
-<p><button id="down" aria-pressed="true">আদম(আঃ)→ মুহাম্মদ(সাঃ)</button> <button id="up" aria-pressed="false">মুহাম্মদ(সাঃ) → আদম(আঃ)</button></p>
+<p><button id="down" aria-pressed="true">সন্তান: আদম → মুহাম্মদ</button> <button id="up" aria-pressed="false">উল্টো: মুহাম্মদ → আদম</button></p>
 <p><button id="all">সব খুলুন</button> <button id="shut">সব বন্ধ করুন</button></p>
 <div id="tree"></div>
 <h2>২৫ নবী-রাসূলের তালিকা</h2>
@@ -31,4 +88,119 @@
 <p class="soft">এখানে কুরআনে যাঁদের স্পষ্টভাবে “রাসূল” বলা হয়েছে, তাঁদের রাসূল ধরা হয়েছে। কারও কারও ব্যাপারে আলেমদের মতভেদ আছে, যেমন অনেকে যাবূর কিতাবের কারণে দাউদ (আ.)-কেও রাসূল গণ্য করেন। ধারাক্রমটি আনুমানিক। কুরআনে নাম নেই এমন আরও নবী-রাসূল ছিলেন (সূরা গাফির ৪০:৭৮)।</p>
 </main>
 <dialog id="d"></dialog>
-<script src="prophets.js"></script></body></html>
+<script>
+// name, arabic, type(r/n/x), people, text, reference
+const D=`আদম (আ.)|آدم|n|প্রথম মানুষ|আল্লাহ তাঁকে মাটি থেকে সৃষ্টি করেন ও সবকিছুর নাম শেখান। ভুলের পর তওবা করলে আল্লাহ তা কবুল করেন।|বাকারা ২:৩০–৩৭
+ইদরিস (আ.)|إدريس|n|আদম-সন্তান|তিনি ছিলেন সত্যনিষ্ঠ ও ধৈর্যশীল; আল্লাহ তাঁকে উচ্চ মর্যাদায় উন্নীত করেন।|মারইয়াম ১৯:৫৬–৫৭
+নূহ (আ.)|نوح|r|নূহের কওম|৯৫০ বছর তাওহীদের দাওয়াত দেন। আল্লাহর নির্দেশে নৌকা বানান এবং মুমিনরা মহাপ্লাবন থেকে রক্ষা পান।|আনকাবূত ২৯:১৪, হূদ ১১:২৫–৪৮
+হূদ (আ.)|هود|r|আদ জাতি|শক্তির অহংকারে মত্ত আদ জাতিকে আল্লাহর পথে ডাকেন। অস্বীকারকারীরা প্রবল ঝড়ে ধ্বংস হয়।|হূদ ১১:৫০–৬০
+সালিহ (আ.)|صالح|r|সামূদ জাতি|নিদর্শন হিসেবে আসে একটি উটনী। তাঁর জাতি সেটিকে হত্যা করে ও শাস্তিতে ধ্বংস হয়।|আরাফ ৭:৭৩–৭৯
+ইবরাহীম (আ.)|إبراهيم|r|বাবেল ও শাম অঞ্চল|মূর্তিপূজার বিরোধিতা করায় আগুনে নিক্ষিপ্ত হন, আল্লাহ আগুনকে শীতল করেন। পুত্র ইসমাঈলকে নিয়ে কাবা নির্মাণ করেন।|আম্বিয়া ২১:৫১–৭০, বাকারা ২:১২৭
+লূত (আ.)|لوط|r|সাদূম অঞ্চল|নিজ জাতিকে অশ্লীলতা ছাড়তে আহ্বান করেন। অবাধ্যতার কারণে সেই জনপদ ধ্বংস হয়।|হূদ ১১:৭৭–৮৩
+ইসমাঈল (আ.)|إسماعيل|r|মক্কা|আল্লাহর আদেশে কুরবানির জন্য ধৈর্যের সাথে রাজি হন। তিনি ওয়াদা পালনে সত্যনিষ্ঠ ছিলেন।|সাফফাত ৩৭:১০২–১০৭, মারইয়াম ১৯:৫৪
+ইসহাক (আ.)|إسحاق|n|শাম অঞ্চল|ইবরাহীম (আ.)-এর পুত্র, যাঁর জন্মের সুসংবাদ ফেরেশতারা দিয়েছিলেন।|সাফফাত ৩৭:১১২
+ইয়াকুব (আ.)|يعقوب|n|বনী ইসরাঈল|তাঁর আরেক নাম ইসরাঈল। পুত্র ইউসুফকে হারিয়েও সুন্দর ধৈর্য ধরেন।|সূরা ইউসুফ ১২
+ইউসুফ (আ.)|يوسف|r|মিশর|ভাইদের হাতে কূপে নিক্ষিপ্ত ও পরে কারাবন্দী হন। শেষে মিশরের দায়িত্ব পান এবং ভাইদের ক্ষমা করেন।|সূরা ইউসুফ ১২, গাফির ৪০:৩৪
+আইয়ুব (আ.)|أيوب|n|শাম অঞ্চল (প্রসিদ্ধ মত)|কঠিন রোগ ও বিপদে ধৈর্যের অনন্য দৃষ্টান্ত। দোয়ার পর আল্লাহ তাঁর কষ্ট দূর করেন।|আম্বিয়া ২১:৮৩–৮৪
+শুআইব (আ.)|شعيب|r|মাদইয়ান|মাপে ও ওজনে কম না দিতে এবং ন্যায়ভাবে ব্যবসা করতে আহ্বান করেন।|হূদ ১১:৮৪–৯৫
+মূসা (আ.)|موسى|r|বনী ইসরাঈল ও ফিরআউন|আল্লাহ তাঁর সাথে কথা বলেন ও তাওরাত দেন। তিনি বনী ইসরাঈলকে ফিরআউনের জুলুম থেকে মুক্ত করেন।|ত্বা-হা ২০, শুআরা ২৬
+হারূন (আ.)|هارون|r|বনী ইসরাঈল|মূসা (আ.)-এর ভাই ও সহযোগী, যিনি ছিলেন স্পষ্টভাষী।|ত্বা-হা ২০:২৯–৪৭, কাসাস ২৮:৩৪
+যুলকিফল (আ.)|ذو الكفل|n|নিশ্চিত তথ্য নেই|কুরআনে তাঁকে ধৈর্যশীল ও উত্তম বান্দাদের অন্তর্ভুক্ত বলা হয়েছে।|আম্বিয়া ২১:৮৫
+দাউদ (আ.)|داود|n|বনী ইসরাঈল|নবী ও বাদশাহ, যাবূর কিতাব পান। পাহাড় ও পাখি তাঁর সাথে তাসবীহ পড়ত।|নিসা ৪:১৬৩, সাবা ৩৪:১০
+সুলাইমান (আ.)|سليمان|n|বনী ইসরাঈল|পাখির ভাষা বুঝতেন; বাতাস ও জিন তাঁর অনুগত ছিল।|সূরা নামল ২৭
+ইলিয়াস (আ.)|إلياس|r|বনী ইসরাঈল|নিজ জাতিকে বা‘ল মূর্তির পূজা ছেড়ে আল্লাহর ইবাদতে ডাকেন।|সাফফাত ৩৭:১২৩–১৩২
+আল-ইয়াসা (আ.)|اليسع|n|বনী ইসরাঈল|কুরআনে তাঁকে শ্রেষ্ঠ ও উত্তম বান্দাদের মধ্যে উল্লেখ করা হয়েছে।|আনআম ৬:৮৬, সোয়াদ ৩৮:৪৮
+ইউনুস (আ.)|يونس|r|নিনেভা|মাছের পেটে থেকে আল্লাহর কাছে দোয়া করে মুক্তি পান। পরে তাঁর জাতি ঈমান আনে।|সাফফাত ৩৭:১৩৯–১৪৮
+যাকারিয়া (আ.)|زكريا|n|বনী ইসরাঈল|মারইয়ামের অভিভাবক। বৃদ্ধ বয়সে দোয়া করে পুত্র ইয়াহইয়াকে লাভ করেন।|মারইয়াম ১৯:২–১১, আলে ইমরান ৩:৩৭
+ইয়াহইয়া (আ.)|يحيى|n|বনী ইসরাঈল|শৈশবেই প্রজ্ঞা লাভ করেন; ছিলেন কোমলহৃদয় ও পিতামাতার অনুগত।|মারইয়াম ১৯:১২–১৫
+ঈসা (আ.)|عيسى|r|বনী ইসরাঈল|পিতা ছাড়া জন্ম, ইনজীল লাভ করেন। আল্লাহ তাঁকে নিজের কাছে তুলে নেন।|আলে ইমরান ৩:৪৫–৪৯, নিসা ৪:১৫৭–১৫৮
+মুহাম্মদ (সা.)|محمد|r|সমগ্র মানবজাতি|সর্বশেষ নবী ও রাসূল। তাঁর ওপর কুরআন নাযিল হয়; তিনি বিশ্বজগতের জন্য রহমত।|আহযাব ৩৩:৪০, আম্বিয়া ২১:১০৭
+মারইয়াম (রা.)|مريم|x|ঈসা (আ.)-এর মা|আল্লাহ তাঁকে পবিত্র ও মনোনীত করেছেন। তাঁর নামে একটি সূরা আছে।|সূরা মারইয়াম ১৯
+লুকমান|لقمان|x|প্রজ্ঞাবান ব্যক্তি|পুত্রকে দেওয়া তাঁর উপদেশ কুরআনে বর্ণিত। অধিকাংশের মতে তিনি নবী ছিলেন না।|সূরা লুকমান ৩১
+যুলকারনাইন|ذو القرنين|x|ন্যায়পরায়ণ শাসক|ইয়াজুজ-মাজুজ ঠেকাতে প্রাচীর নির্মাণ করেন। তিনি নবী কি না তা নিয়ে মতভেদ আছে।|কাহফ ১৮:৮৩–৯৮
+তালূত|طالوت|x|বনী ইসরাঈলের বাদশাহ|জালূতের বিরুদ্ধে মুমিন বাহিনীর নেতৃত্ব দেন।|বাকারা ২:২৪৬–২৫১
+মারইয়ামের পিতা ইমরান|عمران|x|ঈসা (আ.)-এর নানা|তাঁর স্ত্রী গর্ভের সন্তানকে আল্লাহর জন্য উৎসর্গ করার মানত করেন, আর মারইয়ামের জন্ম হয়। প্রসিদ্ধ মতে ইমরান নেককার বান্দা ছিলেন, নবী নন।|আলে ইমরান ৩:৩৩–৩৬, তাহরীম ৬৬:১২`.split("\n").map((s,i)=>{const[n,a,t,p,d,r]=s.split("|");return{n,a,t,p,d,r,i,u:["নূহ (আ.)","ইবরাহীম (আ.)","মূসা (আ.)","ঈসা (আ.)","মুহাম্মদ (সা.)"].includes(n)}});
+const bn=x=>x.toLocaleString("bn-BD"),$=id=>document.getElementById(id);
+const F=[["সব",o=>1],["রাসূল",o=>o.t=="r"],["শুধু নবী",o=>o.t=="n"],["উলুল আযম",o=>o.u],["নবী নন",o=>o.t=="x"]];
+const C={r:"ras",n:"nab",x:""},L={r:"নবী ও রাসূল",n:"নবী",x:"নবী নন"};
+const icon='<div class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div>';
+let f=0,shown=[];
+function draw(){
+const q=$("q").value.trim().normalize();
+shown=D.filter(o=>F[f][1](o)&&(o.n+o.p).normalize().includes(q));
+$("list").innerHTML=shown.map(o=>`<button class="p ${C[o.t]}" data-i="${o.i}">${icon}<b>${o.n}</b><small>${o.t=="x"?"":bn(o.i+1)+"। "}${L[o.t]}</small></button>`).join("");
+$("none").hidden=shown.length>0;
+$("tabs").innerHTML=F.map((x,i)=>`<button data-f="${i}" aria-pressed="${i==f}">${x[0]} (${bn(D.filter(x[1]).length)})</button>`).join("");
+}
+function open(i){
+const o=D[i],k=shown.indexOf(o),d=$("d");
+d.className=C[o.t];
+d.innerHTML=`${icon}<h3>${o.n}</h3><div class="ar" lang="ar" dir="rtl">${o.a}</div><p><b>${L[o.t]}${o.u?", উলুল আযম":""}</b></p><p class="soft">${o.p}</p><p>${o.d}</p><p class="soft">সূত্র: ${o.r}</p><div class="nav"><button ${k>0?`data-i="${shown[k-1].i}"`:"disabled"}>আগের</button><button data-x>বন্ধ করুন</button><button ${k>=0&&k<shown.length-1?`data-i="${shown[k+1].i}"`:"disabled"}>পরের</button></div>`;
+if(!d.open)d.showModal();
+}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.f){f=+b.dataset.f;draw()}else if(b.dataset.i)open(+b.dataset.i);else if("x"in b.dataset)$("d").close();
+});
+$("q").oninput=draw;draw();
+// a string is a son of the one above; a final array holds separate branches; ~ marks skipped generations
+const T=["আদম","শীস","আনূশ","কাইনান","মাহলাইল","ইয়ারদ","ইদরিস","মাতুশালাখ","লামাক","নূহ","সাম",[
+["~হূদ"],["~সালিহ"],
+["আরফাখশায","শালিখ","আবির","ফালিগ","রাঊ","সারূগ","নাহূর","তারাহ",[
+["হারান","লূত"],
+["ইবরাহীম",[
+["মাদইয়ান","~শুআইব"],
+["ইসহাক",[
+["ঈসু","~আইয়ুব","যুলকিফল"],
+["ইয়াকুব",[
+["ইউসুফ","~আল-ইয়াসা"],
+["বিনইয়ামীন","~ইউনুস"],
+["লাওয়ী","~ইমরান",[["হারূন","~ইলিয়াস"],["মূসা"]]],
+["ইয়াহুদা","~দাউদ","সুলাইমান",[["~যাকারিয়া","ইয়াহইয়া"],["~মারইয়ামের পিতা ইমরান","মারইয়াম","ঈসা"]]]
+]]]],
+["ইসমাঈল","~আদনান","মা‘আদ","নিযার","মুদার","ইলিয়াস ইবনে মুদার","মুদরিকা","খুযাইমা","কিনানা","নাদর","মালিক","ফিহর","গালিব","লুয়াই","কা‘ব","মুররা","কিলাব","কুসাই","আবদে মানাফ","হাশিম","আবদুল মুত্তালিব","আবদুল্লাহ","মুহাম্মদ"]
+]]]]]];
+const node=s=>{const n=s.replace("~",""),o=D.find(x=>x.n.replace(/ \(.*\)/,"")===n),c=o?C[o.t]:n=="শীস"?"nab":"";
+const inner=icon+`<span><b>${o?o.n:n=="শীস"?"শীস (আ.)":n}</b>${n=="শীস"?"<br><small class=soft>নবী, কুরআনে নাম নেই</small>":""}</span>`;
+return `<button class="node ${c}" ${o?`data-i="${o.i}"`:""}>${inner}</button>`};
+const build=a=>a.reduceRight((k,s)=>Array.isArray(s)?s.flatMap(build):[{s,k}],[]);
+function item(t){
+const w=document.createElement("li");
+if(t.s[0]=="~")w.className="gap";
+w.name=plain(t.s);
+w.innerHTML=node(t.s)+"<ul hidden></ul>";
+const b=w.firstChild,box=w.lastChild;
+const o=b.dataset.i;
+if(o!==undefined){delete b.dataset.i;b.insertAdjacentHTML("afterend",`<button class="info" data-i="${o}">বিবরণ</button>`)}
+if(t.k.length){
+const h=document.createElement("small");h.className="soft";b.lastElementChild.append(document.createElement("br"),h);
+const set=open=>{box.hidden=!open;b.setAttribute("aria-expanded",open);h.textContent=open?(up?"▼":"▲")+" বন্ধ করুন":(up?"▲":"▼")+" সন্তান দেখুন ("+bn(t.k.length)+")"};
+w.show=open=>{if(open&&!box.firstChild)box.append(...t.k.map(item));set(open)};
+b.onclick=()=>{w.show(box.hidden);center(b)};set(false)}
+return w}
+let up=false;
+// the direct line from Adam to Muhammad
+const find=a=>{const p=[];for(const x of a){if(Array.isArray(x)){for(const y of x){const q=find(y);if(q)return p.concat(q)}return null}p.push(x);if(x=="মুহাম্মদ")return p}return null};
+const line=find(T);
+const plain=s=>s.replace("~","").trim();
+function center(el){const t=$("tree"),a=el.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left+a.width/2-b.left-b.width/2}
+function reset(mode){
+const u=document.createElement("ul");u.append(...build(T).map(item));u.className=up?"flip":"";$("tree").replaceChildren(u);
+const walk=(li,d)=>{if(!li.show)return;if(mode=="all"){li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1));return}
+if(mode!="line"||!(li.name==plain(line[d])&&d<line.length-1))return;li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1))};
+walk(u.firstChild,0);$("tree").scrollTop=0;center(up&&mode!="none"?[...u.querySelectorAll("li")].find(l=>l.name=="মুহাম্মদ").firstChild:u.firstChild.firstChild)}
+function view(v){up=v;$("up").setAttribute("aria-pressed",v);$("down").setAttribute("aria-pressed",!v);reset("line")}
+$("up").onclick=()=>view(true);$("down").onclick=()=>view(false);
+$("all").onclick=()=>reset("all");$("shut").onclick=()=>reset("none");view(false);
+const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+const dark=()=>root.dataset.theme?root.dataset.theme=="dark":mq.matches;
+const label=()=>$("theme").textContent=dark()?"☀️ লাইট থিম":"🌙 ডার্ক থিম";
+try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
+$("theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}label()};
+mq.onchange=label;label();
+const K={n:["নবী: যাঁর কাছে আল্লাহ ওহী পাঠিয়েছেন।","আলো: সবুজ"],r:["রাসূল: যাঁকে বিশেষ রিসালাত দিয়ে কোনো জাতির কাছে পাঠানো হয়েছে। প্রত্যেক রাসূলই নবী, কিন্তু প্রত্যেক নবী রাসূল নন (প্রসিদ্ধ মত)।","আলো: সোনালি"],x:["নবী নন: বংশধারায় এমন ব্যক্তি, যাঁকে এখানে নবী হিসেবে চিহ্নিত করা হয়নি।","আলো: নেই"]};
+let cur="";
+document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{cur=cur==b.dataset.k?"":b.dataset.k;
+document.querySelectorAll("#kinds button").forEach(x=>x.setAttribute("aria-expanded",x.dataset.k==cur));
+$("def").hidden=!cur;if(cur){$("defText").textContent=K[cur][0];$("defLight").textContent=K[cur][1]}});
+</script></body></html>
