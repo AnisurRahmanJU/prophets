@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কুরআনের ২৫ নবী ও রাসূল</title>
+<meta name="claude:search" content="আদম (আ.) থেকে মুহাম্মদ (সা.) পর্যন্ত কুরআনে উল্লিখিত ২৫ জন নবী-রাসূলের বাংলা ইন্টারেক্টিভ ধারাক্রম। খোঁজা ও ফিল্টার করা যায়, প্রত্যেকের বিবরণ খোলা যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@700&family=Amiri&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body><main>
+<button id="theme"></button>
+<h1>আদম (আ.) থেকে মুহাম্মদ (সা.)</h1>
+<p>কুরআনে নাম উল্লেখিত ২৫ জন নবী ও রাসূল</p>
+<div id="ayat">
+<p class="ar" lang="ar" dir="rtl">يَا أَيُّهَا النَّبِيُّ إِنَّا أَرْسَلْنَاكَ شَاهِدًا وَمُبَشِّرًا وَنَذِيرًا ۝ وَدَاعِيًا إِلَى اللَّهِ بِإِذْنِهِ وَسِرَاجًا مُنِيرًا</p>
+<p>“হে নবী, আমি আপনাকে পাঠিয়েছি সাক্ষী, সুসংবাদদাতা ও সতর্ককারী হিসেবে, এবং আল্লাহর অনুমতিতে তাঁর দিকে আহ্বানকারী ও আলোদানকারী প্রদীপ হিসেবে।” <small class="soft">(সূরা আল-আহযাব ৩৩:৪৫–৪৬)</small></p>
+<p class="ar" lang="ar" dir="rtl">وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِّلنَّاسِ بَشِيرًا وَنَذِيرًا</p>
+<p>“আমি তো আপনাকে সমগ্র মানবজাতির জন্য সুসংবাদদাতা ও সতর্ককারী রূপেই পাঠিয়েছি।” <small class="soft">(সূরা সাবা ৩৪:২৮)</small></p></div>
+<div id="kinds"><button data-k="n" class="nab" aria-expanded="false">নবী</button><button data-k="r" class="ras" aria-expanded="false">রাসূল</button><button data-k="x" aria-expanded="false">নবী নন</button></div>
+<section id="def" aria-live="polite" hidden><p id="defText"></p><p id="defLight"></p>
+</section>
+<h2>বংশধারা</h2>
+<p class="soft">আইকনে চাপ দিলে সন্তান বা পিতা দেখা যাবে, আবার চাপ দিলে বন্ধ হবে। ভাঙা রেখা মানে মাঝে কয়েক প্রজন্ম আছে। নবীদের বিবরণ পড়তে “বিবরণ” চাপুন।</p>
+<p class="soft">এই বংশতালিকার বেশিরভাগ অংশ কুরআনে নেই; ঐতিহাসিক ও সীরাত বর্ণনা থেকে নেওয়া, তাই অনেক জায়গায় মতভেদ আছে।</p>
+<p><button id="down" aria-pressed="true">সন্তান: আদম → মুহাম্মদ</button> <button id="up" aria-pressed="false">পিতা: মুহাম্মদ → আদম</button></p>
+<p><button id="all">সব খুলুন</button> <button id="shut">সব বন্ধ করুন</button></p>
+<div id="tree"></div>
+<h2>২৫ নবী-রাসূলের তালিকা</h2>
+<input id="q" type="search" placeholder="নাম বা জাতি লিখে খুঁজুন" aria-label="খুঁজুন">
+<div id="tabs"></div>
+<div id="list"></div>
+<p id="none" class="soft" hidden>কিছু পাওয়া যায়নি। অন্য বানানে বা “সব” বেছে চেষ্টা করুন।</p>
+<h2>জেনে রাখুন</h2>
+<p class="soft">এখানে কুরআনে যাঁদের স্পষ্টভাবে “রাসূল” বলা হয়েছে, তাঁদের রাসূল ধরা হয়েছে। কারও কারও ব্যাপারে আলেমদের মতভেদ আছে, যেমন অনেকে যাবূর কিতাবের কারণে দাউদ (আ.)-কেও রাসূল গণ্য করেন। ধারাক্রমটি আনুমানিক। কুরআনে নাম নেই এমন আরও নবী-রাসূল ছিলেন (সূরা গাফির ৪০:৭৮)।</p>
+</main>
+<dialog id="d"></dialog>
+<script src="prophets.js"></script></body></html>
