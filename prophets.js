@@ -99,8 +99,8 @@ const u=document.createElement("ul");u.append(...build(T).map(item));u.className
 const walk=(li,d)=>{if(!li.show)return;if(mode=="all"){li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1));return}
 if(mode!="line"||!(li.name==plain(line[d])&&d<line.length-1))return;li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1))};
 walk(u.firstChild,0);$("tree").scrollTop=0;center(up&&mode!="none"?[...u.querySelectorAll("li")].find(l=>l.name=="মুহাম্মদ").firstChild:u.firstChild.firstChild)}
-function view(v){up=v;$("up").setAttribute("aria-pressed",v);$("down").setAttribute("aria-pressed",!v);reset("line")}
-$("up").onclick=()=>view(true);$("down").onclick=()=>view(false);
+function view(v){up=v;$("down").setAttribute("aria-pressed",!v);reset("line")}
+$("down").onclick=()=>view(false);
 $("all").onclick=()=>reset("all");$("shut").onclick=()=>reset("none");view(false);
 const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
 const dark=()=>root.dataset.theme?root.dataset.theme=="dark":mq.matches;
