@@ -72,12 +72,19 @@ const node=s=>{const n=s.replace("~",""),o=D.find(x=>x.n.replace(/ \(.*\)/,"")==
 const inner=icon+`<span><b>${o?o.n:n=="শীস"?"শীস (আ.)":n}</b>${n=="শীস"?"<br><small class=soft>নবী, কুরআনে নাম নেই</small>":""}</span>`;
 return `<button class="node ${c}" ${o?`data-i="${o.i}"`:""}>${inner}</button>`};
 const build=a=>a.reduceRight((k,s)=>Array.isArray(s)?s.flatMap(build):[{s,k}],[]);
+const BRO={"শীস":"হাবীল,কাবীল","সাম":"হাম,ইয়াফিস","ইবরাহীম":"হারান,নাহূর","ইসমাঈল":"ইসহাক,মাদইয়ান","মুদার":"রাবীআ,ইয়াদ,আনমার","কিনানা":"আসাদ,হূন","মুররা":"আদী,হুসাইস","কিলাব":"তাইম,ইয়াকাযা","কুসাই":"যুহরা","আবদে মানাফ":"আবদুদ দার,আবদুল উযযা","হাশিম":"আবদে শামস,মুত্তালিব,নাওফাল","আবদুল মুত্তালিব":"আসাদ","আবদুল্লাহ":"আবু তালিব,হামযা,আব্বাস,আবু লাহাব,যুবাইর,হারিস"};
+function brothers(w,box){
+if(!up||!BRO[w.name])return;
+const d=document.createElement("div");d.className="bros";
+d.innerHTML="<small>ভাই</small>"+BRO[w.name].split(",").map(n=>{const o=D.find(x=>x.n.replace(/ \(.*\)/,"")===n);return o?`<button class="${C[o.t]}" data-i="${o.i}">${o.n}</button>`:`<span>${n}</span>`}).join("");
+box.before(d)}
 function item(t){
 const w=document.createElement("li");
 if(t.s[0]=="~")w.className="gap";
 w.name=plain(t.s);
 w.innerHTML=node(t.s)+"<ul hidden></ul>";
 const b=w.firstChild,box=w.lastChild;
+brothers(w,box);
 const o=b.dataset.i;
 if(o!==undefined){delete b.dataset.i;b.insertAdjacentHTML("afterend",`<button class="info" data-i="${o}">বিবরণ</button>`)}
 if(t.k.length){
