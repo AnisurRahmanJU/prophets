@@ -72,24 +72,17 @@ const node=s=>{const n=s.replace("~",""),o=D.find(x=>x.n.replace(/ \(.*\)/,"")==
 const inner=icon+`<span><b>${o?o.n:n=="শীস"?"শীস (আ.)":n}</b>${n=="শীস"?"<br><small class=soft>নবী, কুরআনে নাম নেই</small>":""}</span>`;
 return `<button class="node ${c}" ${o?`data-i="${o.i}"`:""}>${inner}</button>`};
 const build=a=>a.reduceRight((k,s)=>Array.isArray(s)?s.flatMap(build):[{s,k}],[]);
-const BRO={"শীস":"হাবীল,কাবীল","সাম":"হাম,ইয়াফিস","ইবরাহীম":"হারান,নাহূর","ইসমাঈল":"ইসহাক,মাদইয়ান","মুদার":"রাবীআ,ইয়াদ,আনমার","কিনানা":"আসাদ,হূন","মুররা":"আদী,হুসাইস","কিলাব":"তাইম,ইয়াকাযা","কুসাই":"যুহরা","আবদে মানাফ":"আবদুদ দার,আবদুল উযযা","হাশিম":"আবদে শামস,মুত্তালিব,নাওফাল","আবদুল মুত্তালিব":"আসাদ","আবদুল্লাহ":"আবু তালিব,হামযা,আব্বাস,আবু লাহাব,যুবাইর,হারিস"};
-function brothers(w,box){
-if(!up||!BRO[w.name])return;
-const d=document.createElement("div");d.className="bros";
-d.innerHTML="<small>ভাই</small>"+BRO[w.name].split(",").map(n=>{const o=D.find(x=>x.n.replace(/ \(.*\)/,"")===n);return o?`<button class="${C[o.t]}" data-i="${o.i}">${o.n}</button>`:`<span>${n}</span>`}).join("");
-box.before(d)}
 function item(t){
 const w=document.createElement("li");
 if(t.s[0]=="~")w.className="gap";
 w.name=plain(t.s);
 w.innerHTML=node(t.s)+"<ul hidden></ul>";
 const b=w.firstChild,box=w.lastChild;
-brothers(w,box);
 const o=b.dataset.i;
 if(o!==undefined){delete b.dataset.i;b.insertAdjacentHTML("afterend",`<button class="info" data-i="${o}">বিবরণ</button>`)}
 if(t.k.length){
 const h=document.createElement("small");h.className="soft";b.lastElementChild.append(document.createElement("br"),h);
-const set=open=>{box.hidden=!open;b.setAttribute("aria-expanded",open);h.textContent=open?"▲ বন্ধ করুন":up?"▼ পিতা দেখুন":"▼ সন্তান দেখুন ("+bn(t.k.length)+")"};
+const set=open=>{box.hidden=!open;b.setAttribute("aria-expanded",open);h.textContent=open?(up?"▼":"▲")+" বন্ধ করুন":(up?"▲":"▼")+" সন্তান দেখুন ("+bn(t.k.length)+")"};
 w.show=open=>{if(open&&!box.firstChild)box.append(...t.k.map(item));set(open)};
 b.onclick=()=>{w.show(box.hidden);center(b)};set(false)}
 return w}
@@ -97,15 +90,13 @@ let up=false;
 // the direct line from Adam to Muhammad
 const find=a=>{const p=[];for(const x of a){if(Array.isArray(x)){for(const y of x){const q=find(y);if(q)return p.concat(q)}return null}p.push(x);if(x=="মুহাম্মদ")return p}return null};
 const line=find(T);
-// reversed: a gap belongs to the older side of the link
-const fathers=line.slice().reverse().reduceRight((k,s,i,r)=>[{s:(i&&r[i-1][0]=="~"?"~":"")+s.replace("~",""),k}],[]);
 const plain=s=>s.replace("~","").trim();
 function center(el){const t=$("tree"),a=el.getBoundingClientRect(),b=t.getBoundingClientRect();t.scrollLeft+=a.left+a.width/2-b.left-b.width/2}
 function reset(mode){
-const u=document.createElement("ul");u.append(...(up?fathers:build(T)).map(item));$("tree").replaceChildren(u);
+const u=document.createElement("ul");u.append(...build(T).map(item));u.className=up?"flip":"";$("tree").replaceChildren(u);
 const walk=(li,d)=>{if(!li.show)return;if(mode=="all"){li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1));return}
-if(mode!="line"||!(up?d<line.length-1:li.name==plain(line[d])&&d<line.length-1))return;li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1))};
-walk(u.firstChild,0);$("tree").scrollTop=0;center(u.firstChild.firstChild)}
+if(mode!="line"||!(li.name==plain(line[d])&&d<line.length-1))return;li.show(true);[...li.lastChild.children].forEach(c=>walk(c,d+1))};
+walk(u.firstChild,0);$("tree").scrollTop=0;center(up&&mode!="none"?[...u.querySelectorAll("li")].find(l=>l.name=="মুহাম্মদ").firstChild:u.firstChild.firstChild)}
 function view(v){up=v;$("up").setAttribute("aria-pressed",v);$("down").setAttribute("aria-pressed",!v);reset("line")}
 $("up").onclick=()=>view(true);$("down").onclick=()=>view(false);
 $("all").onclick=()=>reset("all");$("shut").onclick=()=>reset("none");view(false);
