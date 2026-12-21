@@ -28,7 +28,8 @@ const D=`আদম (আ.)|آدم|n|প্রথম মানুষ|আল্ল�
 লুকমান|لقمان|x|প্রজ্ঞাবান ব্যক্তি|পুত্রকে দেওয়া তাঁর উপদেশ কুরআনে বর্ণিত। অধিকাংশের মতে তিনি নবী ছিলেন না।|সূরা লুকমান ৩১
 যুলকারনাইন|ذو القرنين|x|ন্যায়পরায়ণ শাসক|ইয়াজুজ-মাজুজ ঠেকাতে প্রাচীর নির্মাণ করেন। তিনি নবী কি না তা নিয়ে মতভেদ আছে।|কাহফ ১৮:৮৩–৯৮
 তালূত|طالوت|x|বনী ইসরাঈলের বাদশাহ|জালূতের বিরুদ্ধে মুমিন বাহিনীর নেতৃত্ব দেন।|বাকারা ২:২৪৬–২৫১
-মারইয়ামের পিতা ইমরান|عمران|x|ঈসা (আ.)-এর নানা|তাঁর স্ত্রী গর্ভের সন্তানকে আল্লাহর জন্য উৎসর্গ করার মানত করেন, আর মারইয়ামের জন্ম হয়। প্রসিদ্ধ মতে ইমরান নেককার বান্দা ছিলেন, নবী নন।|আলে ইমরান ৩:৩৩–৩৬, তাহরীম ৬৬:১২`.split("\n").map((s,i)=>{const[n,a,t,p,d,r]=s.split("|");return{n,a,t,p,d,r,i,u:["নূহ (আ.)","ইবরাহীম (আ.)","মূসা (আ.)","ঈসা (আ.)","মুহাম্মদ (সা.)"].includes(n)}});
+মারইয়ামের পিতা ইমরান|عمران|n|ঈসা (আ.)-এর নানা|তাঁর স্ত্রী গর্ভের সন্তানকে আল্লাহর জন্য উৎসর্গ করার মানত করেন, আর মারইয়ামের জন্ম হয়। একটি সংখ্যালঘু মতে তিনি নবী ছিলেন; অধিকাংশ আলেমের মতে তিনি নেককার বান্দা, নবী নন।|আলে ইমরান ৩:৩৩–৩৬, তাহরীম ৬৬:১২`.split("\n").map((s,i)=>{const[n,a,t,p,d,r]=s.split("|");return{n,a,t,p,d,r,i,u:["নূহ (আ.)","ইবরাহীম (আ.)","মূসা (আ.)","ঈসা (আ.)","মুহাম্মদ (সা.)"].includes(n)}});
+D.find(o=>o.n=="মারইয়ামের পিতা ইমরান").alt=true;
 const bn=x=>x.toLocaleString("bn-BD"),$=id=>document.getElementById(id);
 const F=[["সব",o=>1],["রাসূল",o=>o.t=="r"],["শুধু নবী",o=>o.t=="n"],["উলুল আযম",o=>o.u],["নবী নন",o=>o.t=="x"]];
 const C={r:"ras",n:"nab",x:""},L={r:"নবী ও রাসূল",n:"নবী",x:"নবী নন"};
@@ -37,14 +38,14 @@ let f=0,shown=[];
 function draw(){
 const q=$("q").value.trim().normalize();
 shown=D.filter(o=>F[f][1](o)&&(o.n+o.p).normalize().includes(q));
-$("list").innerHTML=shown.map(o=>`<button class="p ${C[o.t]}" data-i="${o.i}">${icon}<b>${o.n}</b><small>${o.t=="x"?"":bn(o.i+1)+"। "}${L[o.t]}</small></button>`).join("");
+$("list").innerHTML=shown.map(o=>`<button class="p ${C[o.t]}" data-i="${o.i}">${icon}<b>${o.n}</b><small>${o.t=="x"||o.alt?"":bn(o.i+1)+"। "}${L[o.t]}${o.alt?" (সংখ্যালঘু মত)":""}</small></button>`).join("");
 $("none").hidden=shown.length>0;
 $("tabs").innerHTML=F.map((x,i)=>`<button data-f="${i}" aria-pressed="${i==f}">${x[0]} (${bn(D.filter(x[1]).length)})</button>`).join("");
 }
 function open(i){
 const o=D[i],k=shown.indexOf(o),d=$("d");
 d.className=C[o.t];
-d.innerHTML=`${icon}<h3>${o.n}</h3><div class="ar" lang="ar" dir="rtl">${o.a}</div><p><b>${L[o.t]}${o.u?", উলুল আযম":""}</b></p><p class="soft">${o.p}</p><p>${o.d}</p><p class="soft">সূত্র: ${o.r}</p><div class="nav"><button ${k>0?`data-i="${shown[k-1].i}"`:"disabled"}>আগের</button><button data-x>বন্ধ করুন</button><button ${k>=0&&k<shown.length-1?`data-i="${shown[k+1].i}"`:"disabled"}>পরের</button></div>`;
+d.innerHTML=`${icon}<h3>${o.n}</h3><div class="ar" lang="ar" dir="rtl">${o.a}</div><p><b>${L[o.t]}${o.alt?" (সংখ্যালঘু মত)":""}${o.u?", উলুল আযম":""}</b></p><p class="soft">${o.p}</p><p>${o.d}</p><p class="soft">সূত্র: ${o.r}</p><div class="nav"><button ${k>0?`data-i="${shown[k-1].i}"`:"disabled"}>আগের</button><button data-x>বন্ধ করুন</button><button ${k>=0&&k<shown.length-1?`data-i="${shown[k+1].i}"`:"disabled"}>পরের</button></div>`;
 if(!d.open)d.showModal();
 }
 document.addEventListener("click",e=>{
@@ -70,7 +71,7 @@ const T=["আদম","শীস","আনূশ","কাইনান","মাহ�
 ["ইসমাঈল","~আদনান","মা‘আদ","নিযার","মুদার","ইলিয়াস ইবনে মুদার","মুদরিকা","খুযাইমা","কিনানা","নাদর","মালিক","ফিহর","গালিব","লুয়াই","কা‘ব","মুররা","কিলাব","কুসাই","আবদে মানাফ","হাশিম","আবদুল মুত্তালিব","আবদুল্লাহ","মুহাম্মদ"]
 ]]]]]];
 const node=s=>{const n=s.replace("~",""),o=D.find(x=>x.n.replace(/ \(.*\)/,"")===n),c=o?C[o.t]:n=="শীস"?"nab":"";
-const inner=icon+`<span><b>${o?o.n:n=="শীস"?"শীস (আ.)":n}</b>${n=="শীস"?"<br><small class=soft>নবী, কুরআনে নাম নেই</small>":""}</span>`;
+const inner=icon+`<span><b>${o?o.n:n=="শীস"?"শীস (আ.)":n}</b>${o&&o.alt?"<br><small class=soft>নবী (সংখ্যালঘু মত)</small>":""}${n=="শীস"?"<br><small class=soft>নবী, কুরআনে নাম নেই</small>":""}</span>`;
 return `<button class="node ${c}" ${o?`data-i="${o.i}"`:""}>${inner}</button>`};
 const build=a=>a.reduceRight((k,s)=>Array.isArray(s)?s.flatMap(build):[{s,k}],[]);
 function item(t){
