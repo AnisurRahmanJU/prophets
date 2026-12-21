@@ -51,3 +51,4 @@ button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:var(--
 #def{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:14px;text-align:center}
 #def[hidden]{display:none}#ayat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--r);border-radius:18px;padding:8px 20px 14px;margin-top:20px;text-align:center}#ayat .ar{font-size:1.7rem;line-height:2.2;margin-top:10px}
 #def .ar{font-size:1.7rem;line-height:2.2;margin-top:14px}
+#q{display:block}
