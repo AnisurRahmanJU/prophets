@@ -52,7 +52,6 @@ button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:var(--
 #def[hidden]{display:none}#ayat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--r);border-radius:18px;padding:8px 20px 14px;margin-top:20px;text-align:center}#ayat .ar{font-size:1.7rem;line-height:2.2;margin-top:10px}
 #def .ar{font-size:1.7rem;line-height:2.2;margin-top:14px}
 #q{display:block}
-.bros{position:absolute;top:22px;left:calc(50% + 80px);width:190px;display:flex;flex-wrap:wrap;gap:4px;align-content:start;font-size:.8rem}
-#tree>ul>li>.bros{top:0}.bros>small{width:100%;color:var(--soft)}
-.bros>span,.bros>button{border:1px dashed var(--c,var(--soft));border-radius:8px;padding:1px 8px;background:var(--card);font-size:inherit}
-.bros::before{content:"";position:absolute;right:100%;top:40px;width:16px;border-top:2px dashed var(--soft)}
+#tree>ul.flip{transform:scaleY(-1)}
+.flip .node,.flip .info{transform:scaleY(-1)}
+#tree ul.flip li>.node::before{top:auto;bottom:-8px;border-top:0;border-bottom:8px solid var(--soft)}
